@@ -565,10 +565,7 @@
   }
   .memory .stamp-border {
     background: #fff;
-    padding: 12px;
-    /* postage stamp scalloped edge */
-    -webkit-mask: radial-gradient(circle at 6px 6px, transparent 5px, #000 5px) -6px -6px / 12px 12px;
-            mask: radial-gradient(circle at 6px 6px, transparent 5px, #000 5px) -6px -6px / 12px 12px;
+    padding: 10px 10px 14px;
   }
   .memory .text {
     font-family: 'Cormorant Garamond', serif;
@@ -753,20 +750,185 @@
     transform: translateX(4px);
   }
 
-  @media (max-width: 768px) {
-    .scene-1 { height: 90vh; }
-    .camera { width: 130px; bottom: 8%; left: 0; }
-    .envelope { width: 240px; height: 160px; top: 32%; }
-    .book { flex-direction: column; height: auto; }
-    .book-spread { flex-direction: column; }
-    .book-page { padding: 28px; }
-    .big-21 .digit { font-size: 120px; }
-    .memories-grid { display: flex; flex-direction: column; gap: 36px; padding-top: 60px; }
+  /* ===================== MOBILE / TABLET ===================== */
+  @media (max-width: 900px) {
+    /* PAGE 1 */
+    .scene-1 { width: 96vw; height: 96vh; }
+    .camera  { display: none; }
+    .buket   { display: none; }
+    .bouquet { width: 38vw; max-width: 170px; top: 4%; right: 3%; bottom: auto; left: auto; z-index: 5; }
+
+    .envelope {
+      width: min(80vw, 300px);
+      height: min(55vw, 210px);
+      top: 32%;
+    }
+    .env-letter {
+      padding: 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-text { width: 100%; word-wrap: break-word; overflow-wrap: break-word; }
+    .letter-text .l1 { font-size: clamp(20px, 5.5vw, 26px); margin-bottom: 6px; }
+    .letter-text .l2 { font-size: clamp(16px, 4.4vw, 20px); }
+    .scroll-hint { font-size: 0.75rem; bottom: 2%; }
+
+    /* PAGE 2 — stack book */
+    #p2 { padding: 50px 0; }
+    .book { flex-direction: column; height: auto; width: 94vw; }
+    .book-spread { flex-direction: column; transform: none; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .book-page {
+      padding: 22px 18px;
+      min-height: auto;
+      overflow: visible;       /* let text expand the block */
+      height: auto;
+    }
+    .book-left  { transform: none !important; opacity: 0; transition: opacity 1s ease; }
+    .book-right { transform: none !important; opacity: 0; transition: opacity 1s ease 0.3s; min-height: 360px; }
+    #p2.visible .book-left, #p2.visible .book-right { opacity: 1; }
+
+    .big-21 { height: 92px; margin: 14px 0 16px; }
+    .big-21 .digit { font-size: 92px; }
+    .hat { width: 38px; height: 52px; transform: translateX(-50px) rotate(-15deg); }
+    .cupcake { font-size: 28px; bottom: -4px; }
+    .wish-text {
+      font-size: 16px;
+      line-height: 1.45;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    .wish-text p { margin: 0 0 8px; }
+    .wish-text .signature { font-size: 26px; margin-top: 10px; }
+    .star-charm { width: 30px; height: 30px; top: 12px; left: 14px; }
+    .star-charm::after { font-size: 3px; }
+    .polaroid { width: 70%; padding: 10px 10px 38px; }
+    .polaroid .pol-caption { font-size: 18px; }
+
+    /* PAGE 3 — single column */
+    #p3 { padding: 70px 4% 80px; align-items: flex-start; }
+    .memories-title { font-size: 0.95rem; padding: 0 6%; top: 3%; }
+    .memories-grid {
+      display: flex; flex-direction: column;
+      gap: 32px; padding-top: 56px; max-width: 100%;
+    }
     .m1,.m2,.m3,.m4,.m5 { grid-column: auto; margin-top: 0; }
-    .memory .photo-wrap img { width: 75vw; max-width: 280px; }
-    .lily { width: 180px; height: 180px; bottom: 4%; left: 4%; }
-    .final-letter { position: relative; left: auto; top: auto; width: 92%; max-width: 92%; margin: 0 auto; }
-    .final-polaroid { position: relative; right: auto; top: auto; margin: 30px auto 0; transform: rotate(4deg); }
+    .memory { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .memory .photo-wrap img { width: 70vw; max-width: 280px; aspect-ratio: 4/3; }
+    .memory .text {
+      max-width: 86vw;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* PAGE 4 — stack vertically (force column so footer doesn't go side-by-side) */
+    #p4 {
+      padding: 50px 4% 40px;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .final-stage {
+      width: 100%; height: auto; min-height: auto;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      gap: 22px;
+    }
+    .lily {
+      position: relative; bottom: auto; left: auto;
+      width: 140px; height: 140px;
+      transform: rotate(-8deg);
+      margin-bottom: -10px;
+    }
+    #p4.visible .lily { transform: rotate(-8deg); }
+    .final-letter {
+      position: relative; left: auto; top: auto;
+      width: 94%; max-width: 94%;
+      padding: 22px 20px;
+      transform: rotate(-2deg);
+      box-sizing: border-box;
+    }
+    #p4.visible .final-letter { transform: rotate(-2deg); }
+    .final-letter p {
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 6px 0;
+      word-wrap: normal;
+      overflow-wrap: break-word;
+    }
+    .final-letter .sig {
+      font-size: 20px;
+      margin-top: 10px;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      white-space: normal;
+    }
+    .final-polaroid {
+      position: relative; right: auto; top: auto;
+      width: 150px;
+      margin: 0 auto;
+      transform: rotate(6deg);
+    }
+    #p4.visible .final-polaroid { transform: rotate(6deg); }
+    .teddy {
+      position: relative; right: auto; bottom: auto;
+      width: 140px;
+      margin: 0 auto;
+      transform: rotate(-5deg);
+    }
+    #p4.visible .teddy { transform: rotate(-5deg); }
+    .footer-sign {
+      font-size: 18px;
+      position: relative;
+      bottom: auto; left: auto;
+      transform: none;
+      margin: 18px auto 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* NEXT button */
+    .next-btn {
+      bottom: 16px; right: 16px;
+      padding: 7px 16px; font-size: 0.8rem;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  /* very small phones */
+  @media (max-width: 420px) {
+    /* PAGE 1 */
+    .envelope { width: 250px; height: 168px; top: 34%; }
+    .env-letter { padding: 12px 10px; }
+    .letter-text .l1 { font-size: 19px; margin-bottom: 4px; }
+    .letter-text .l2 { font-size: 15px; }
+
+    /* PAGE 2 */
+    .book-page { padding: 18px 14px; }
+    .big-21 { height: 78px; margin: 10px 0 14px; }
+    .big-21 .digit { font-size: 78px; }
+    .hat { width: 32px; height: 44px; transform: translateX(-42px) rotate(-15deg); }
+    .cupcake { font-size: 24px; }
+    .wish-text { font-size: 14px; line-height: 1.4; }
+    .wish-text p { margin: 0 0 6px; }
+    .wish-text .signature { font-size: 22px; }
+    .polaroid { width: 75%; padding: 8px 8px 32px; }
+    .polaroid .pol-caption { font-size: 16px; }
+
+    /* PAGE 3 */
+    .memory .photo-wrap img { width: 80vw; }
+    .memory .text { font-size: 0.9rem; }
+
+    /* PAGE 4 */
+    .final-letter { padding: 18px 16px; }
+    .final-letter p { font-size: 13px; line-height: 1.4; margin: 5px 0; }
+    .final-letter .sig { font-size: 17px; word-break: keep-all; overflow-wrap: normal; }
+    .lily { width: 120px; height: 120px; }
+    .final-polaroid { width: 130px; }
+    .teddy { width: 120px; }
+    .footer-sign { font-size: 15px; }
   }
 </style>
 </head>
